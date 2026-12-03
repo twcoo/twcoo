@@ -50,6 +50,10 @@ jobs:
           echo "DOMAIN=threewhitecatsoneorange.dev" >> .env
           echo "DOMAIN_EMAIL=${{ secrets.DOMAIN_EMAIL }}" >> .env
 
+      - name: Check shared Eri vhost
+        run: |
+          grep -q 'source: eri_site' docker-stack.yml
+
       - name: Docker stack deploy
         uses: cssnr/stack-deploy-action@v1
         with:
